@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPU Shop | BIO OPTIMIZED Polyester Tees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --panel:#161616;
+    --line:#3a3a3a;
+    --gold:#ffcc33;
+    --white:#ffffff;
+    --soft:#e9e9e9;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--white);
+    font-family:'Inter',Arial,Helvetica,sans-serif;
+    font-weight:500;
+    font-size:18px;
+    line-height:1.5;
+  }
+  .display{font-family:'Anton',Impact,'Arial Black',sans-serif;text-transform:uppercase;letter-spacing:.02em;font-weight:400}
+
+  .topbar{
+    background:#fff;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 20px;gap:12px;
+  }
+  .topbar img{height:60px;width:auto;display:block}
+  .topbar a.back{
+    color:#111;font-weight:800;text-decoration:none;font-size:15px;
+    border:2px solid #111;border-radius:6px;padding:9px 14px;white-space:nowrap;
+  }
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+  .hero{text-align:center;padding:44px 0 30px}
+  .hero .tag{
+    display:inline-block;background:var(--gold);color:#000;font-weight:800;
+    letter-spacing:.12em;text-transform:uppercase;font-size:14px;
+    padding:7px 16px;border-radius:999px;margin-bottom:18px;
+  }
+  .hero h1{margin:0;font-size:clamp(46px,10vw,104px);line-height:.95;color:var(--white)}
+  .hero h1 .gold{color:var(--gold);display:block}
+  .hero p.lead{
+    font-size:clamp(20px,3vw,28px);font-weight:800;color:var(--white);
+    margin:22px auto 0;max-width:780px;
+  }
+  .hero p.lead b{color:var(--gold)}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+  .badge{
+    border:2px solid var(--gold);color:var(--white);font-weight:800;
+    padding:9px 16px;border-radius:8px;font-size:16px;background:#111;
+  }
+  .badge b{color:var(--gold)}
+
+  h2.section{font-size:clamp(34px,6vw,56px);margin:46px 0 22px;text-align:center;color:var(--white)}
+  h2.section span{color:var(--gold)}
+  .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+  .card{
+    background:var(--panel);border:2px solid var(--line);border-radius:12px;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .card .pic{background:#ecece9}
+  .card img{display:block;width:100%;height:auto}
+  .card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px}
+  .card h3{margin:0;font-size:28px;line-height:1.05;color:var(--white)}
+  .card .meta{color:var(--soft);font-weight:700;font-size:16px}
+  .price{font-size:40px;color:var(--gold)}
+  .price small{font-family:'Inter',Arial,sans-serif;font-size:15px;color:var(--soft);font-weight:700;text-transform:none;letter-spacing:0}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label.lab{display:block;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+  select,input[type=text],input[type=tel]{
+    width:100%;background:#fff;color:#000;border:2px solid #fff;border-radius:8px;
+    padding:13px 12px;font:inherit;font-weight:800;font-size:18px;
+  }
+  select:focus,input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .btn{
+    width:100%;background:var(--gold);color:#000;border:0;border-radius:10px;
+    font-family:'Anton',Impact,'Arial Black',sans-serif;text-transform:uppercase;letter-spacing:.04em;
+    font-size:24px;padding:16px;cursor:pointer;
+  }
+  .btn:hover{background:#ffd966}
+  .btn.wa{background:#25d366;color:#000}
+  .btn.wa:hover{background:#4ae388}
+
+  .order{margin:54px 0 90px;background:var(--panel);border:3px solid var(--gold);border-radius:14px;padding:24px 20px 28px}
+  .order h2{margin:0 0 16px;font-size:clamp(34px,6vw,54px);color:var(--white)}
+  .order h2 span{color:var(--gold)}
+  .empty{color:var(--soft);font-weight:700}
+  .line{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:12px 0;border-bottom:1px solid var(--line);font-weight:800;font-size:18px;
+  }
+  .line .l span{display:block;color:var(--soft);font-weight:700;font-size:15px}
+  .line .r{display:flex;align-items:center;gap:12px;white-space:nowrap}
+  .rm{background:#fff;color:#000;border:0;border-radius:6px;font-weight:800;font-size:14px;padding:8px 12px;cursor:pointer}
+  .totals{margin:16px 0 4px;font-weight:800}
+  .totals .t{display:flex;justify-content:space-between;font-size:18px;padding:3px 0;color:var(--soft)}
+  .totals .grand{font-size:30px;color:var(--gold);border-top:2px solid var(--gold);margin-top:8px;padding-top:10px}
+  .fields{display:grid;gap:14px;margin-top:20px}
+  .paybox{
+    background:#000;border:2px dashed var(--gold);border-radius:10px;padding:16px 18px;margin-top:22px;
+    font-weight:700;color:var(--white);
+  }
+  .paybox .head{color:var(--gold);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:14px}
+  .paybox .till{font-size:clamp(36px,8vw,52px);color:var(--white);margin:4px 0}
+  .err{display:none;background:#ff4d4d;color:#000;font-weight:800;padding:12px 14px;border-radius:8px;margin-top:16px}
+  .hint{font-size:15px;color:var(--soft);font-weight:700;margin-top:12px;text-align:center}
+
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;background:var(--gold);color:#000;z-index:20;
+    display:none;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 18px;font-weight:800;font-size:18px;
+  }
+  .bar a{background:#000;color:var(--gold);text-decoration:none;border-radius:8px;padding:11px 18px;font-weight:800;white-space:nowrap}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 90px;text-align:center;color:var(--soft);font-weight:700;font-size:16px}
+  footer a{color:var(--gold);font-weight:800}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html"><img src="WHITE_BACKGROUND.JPG" alt="High Performance Unit logo"></a>
+  <a class="back" href="index.html">Back to HPU home</a>
+</div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <span class="tag">New merch drop</span>
+    <h1 class="display">BIO OPTIMIZED<span class="gold">Polyester Training Tee</span></h1>
+    <p class="lead">Wear the <b>High Performance Unit</b>. Light, breathable <b>polyester</b> built to train hard in.</p>
+    <div class="badges">
+      <span class="badge"><b>KSh 1,500</b> per tee</span>
+      <span class="badge">Sizes <b>S to XL</b></span>
+      <span class="badge"><b>6</b> colours</span>
+      <span class="badge">Delivery <b>KSh 300</b> in Nairobi and environs</span>
+    </div>
+  </section>
+
+  <h2 class="section display">Pick your <span>colour</span></h2>
+  <div class="grid" id="products"></div>
+
+  <section class="order" id="order">
+    <h2 class="display">Your <span>order</span></h2>
+    <div id="cart"></div>
+    <div class="totals" id="totals"></div>
+
+    <div class="fields">
+      <div>
+        <label class="lab" for="name">Full name</label>
+        <input type="text" id="name" autocomplete="name" placeholder="e.g. Jane Wanjiru">
+      </div>
+      <div>
+        <label class="lab" for="phone">Phone number</label>
+        <input type="tel" id="phone" autocomplete="tel" placeholder="07XX XXX XXX">
+      </div>
+      <div>
+        <label class="lab" for="place">Delivery location</label>
+        <input type="text" id="place" autocomplete="street-address" placeholder="Estate, area or building in Nairobi">
+      </div>
+    </div>
+
+    <div class="paybox">
+      <div class="head">Step 1: Pay with M-Pesa</div>
+      <div class="till display">Till 9176309</div>
+      Open M-Pesa, choose Lipa na M-Pesa, then Buy Goods and Services. Enter the till number above and pay the <b>Total</b> shown in your order.
+      <div style="margin-top:14px">
+        <label class="lab" for="code">Step 2: M-Pesa confirmation code</label>
+        <input type="text" id="code" autocapitalize="characters" placeholder="e.g. SLK4X7ABCD">
+      </div>
+    </div>
+
+    <div class="err" id="err" role="alert"></div>
+    <div style="margin-top:20px"><button class="btn wa" id="send" type="button">Step 3: Send order on WhatsApp</button></div>
+    <p class="hint">Opens WhatsApp with your order and payment code already typed. Outside Nairobi? Tell us your location in the chat and we will confirm delivery.</p>
+  </section>
+</div>
+
+<div class="bar" id="bar">
+  <span id="barText"></span>
+  <a href="#order">Checkout</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    High Performance Unit. Grind For Gains.<br>
+    <a href="https://wa.me/254701835011">+254 701 835 011</a>
+  </div>
+</footer>
+
+<script>
+  // ---- settings you can edit ----
+  var WHATSAPP = "254701835011";
+  var TILL = "9176309";
+  var DELIVERY = 300;               // KSh, Nairobi and environs
+  var SIZES = ["S", "M", "L", "XL"];
+  var PRODUCTS = [
+    { id: "navy",  name: "Navy Blue", price: 1500, image: "tee_navy.jpg" },
+    { id: "red",   name: "Red",       price: 1500, image: "tee_red.jpg" },
+    { id: "white", name: "White",     price: 1500, image: "tee_white.jpg" },
+    { id: "black", name: "Black",     price: 1500, image: "tee_black.jpg" },
+    { id: "pink",  name: "Pink",      price: 1500, image: "tee_pink.jpg" },
+    { id: "grey",  name: "Grey",      price: 1500, image: "tee_grey.jpg" }
+  ];
+  // --------------------------------
+
+  var cart = [];
+  var $ = function (id) { return document.getElementById(id); };
+  var money = function (n) { return "KSh " + n.toLocaleString("en-KE"); };
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+
+  function option(select, value) {
+    var o = document.createElement("option");
+    o.value = value; o.textContent = value;
+    select.appendChild(o);
+  }
+
+  PRODUCTS.forEach(function (p) {
+    var card = el("article", "card");
+
+    var pic = el("div", "pic");
+    var img = document.createElement("img");
+    img.src = p.image;
+    img.alt = p.name + " polyester HPU BIO OPTIMIZED tee";
+    img.loading = "lazy";
+    pic.appendChild(img);
+
+    var body = el("div", "body");
+    body.appendChild(el("h3", "display", p.name + " Polyester Tee"));
+    body.appendChild(el("div", "meta", "BIO OPTIMIZED. Polyester."));
+    var price = el("div", "price display", money(p.price));
+    price.appendChild(el("small", null, " per tee"));
+    body.appendChild(price);
+
+    var row = el("div", "row");
+    var c1 = el("div"), l1 = el("label", "lab", "Size"), s1 = document.createElement("select");
+    l1.htmlFor = "size_" + p.id; s1.id = "size_" + p.id;
+    SIZES.forEach(function (s) { option(s1, s); });
+    c1.appendChild(l1); c1.appendChild(s1);
+    var c2 = el("div"), l2 = el("label", "lab", "Quantity"), s2 = document.createElement("select");
+    l2.htmlFor = "qty_" + p.id; s2.id = "qty_" + p.id;
+    [1, 2, 3, 4, 5].forEach(function (q) { option(s2, String(q)); });
+    c2.appendChild(l2); c2.appendChild(s2);
+    row.appendChild(c1); row.appendChild(c2);
+    body.appendChild(row);
+
+    var btn = el("button", "btn", "Add to order");
+    btn.type = "button";
+    btn.addEventListener("click", function () {
+      var size = s1.value, qty = parseInt(s2.value, 10);
+      var found = cart.filter(function (i) { return i.id === p.id && i.size === size; })[0];
+      if (found) { found.qty += qty; } else { cart.push({ id: p.id, name: p.name, price: p.price, size: size, qty: qty }); }
+      render();
+      btn.textContent = "Added. Add another or checkout";
+      setTimeout(function () { btn.textContent = "Add to order"; }, 1800);
+    });
+    body.appendChild(btn);
+
+    card.appendChild(pic);
+    card.appendChild(body);
+    $("products").appendChild(card);
+  });
+
+  function count() { return cart.reduce(function (n, i) { return n + i.qty; }, 0); }
+  function subtotal() { return cart.reduce(function (n, i) { return n + i.price * i.qty; }, 0); }
+  function total() { return cart.length ? subtotal() + DELIVERY : 0; }
+
+  function render() {
+    var box = $("cart");
+    box.textContent = "";
+    if (!cart.length) {
+      box.appendChild(el("p", "empty", "Nothing here yet. Pick a colour above and tap Add to order."));
+    }
+    cart.forEach(function (item, idx) {
+      var line = el("div", "line");
+      var l = el("div", "l", item.qty + " x " + item.name + " Tee");
+      l.appendChild(el("span", null, "Size " + item.size));
+      var r = el("div", "r");
+      r.appendChild(el("span", null, money(item.price * item.qty)));
+      var rm = el("button", "rm", "Remove");
+      rm.type = "button";
+      rm.addEventListener("click", function () { cart.splice(idx, 1); render(); });
+      r.appendChild(rm);
+      line.appendChild(l); line.appendChild(r);
+      box.appendChild(line);
+    });
+
+    var t = $("totals");
+    t.textContent = "";
+    if (cart.length) {
+      var a = el("div", "t"); a.appendChild(el("span", null, "Tees (" + count() + ")")); a.appendChild(el("span", null, money(subtotal())));
+      var b = el("div", "t"); b.appendChild(el("span", null, "Delivery, Nairobi and environs")); b.appendChild(el("span", null, money(DELIVERY)));
+      var g = el("div", "t grand display"); g.appendChild(el("span", null, "Total to pay")); g.appendChild(el("span", null, money(total())));
+      t.appendChild(a); t.appendChild(b); t.appendChild(g);
+    }
+
+    var bar = $("bar");
+    if (cart.length) {
+      bar.style.display = "flex";
+      $("barText").textContent = count() + (count() === 1 ? " tee" : " tees") + " in order. Total " + money(total());
+    } else {
+      bar.style.display = "none";
+    }
+  }
+
+  function showError(msg) {
+    var e = $("err");
+    e.textContent = msg;
+    e.style.display = "block";
+  }
+
+  $("send").addEventListener("click", function () {
+    var name = $("name").value.trim();
+    var phone = $("phone").value.trim();
+    var place = $("place").value.trim();
+    var code = $("code").value.trim().toUpperCase();
+
+    if (!cart.length) return showError("Add at least one tee to your order first.");
+    if (!name || !phone || !place) return showError("Please fill in your name, phone number and delivery location.");
+    if (code.length < 8) return showError("Pay to Till " + TILL + " first, then type the M-Pesa confirmation code.");
+    $("err").style.display = "none";
+
+    var lines = ["New HPU tee order"];
+    cart.forEach(function (i) {
+      lines.push(i.qty + " x " + i.name + " polyester tee, size " + i.size + ", " + money(i.price * i.qty));
+    });
+    lines.push("Delivery: " + money(DELIVERY));
+    lines.push("Total paid: " + money(total()));
+    lines.push("Paid to Till " + TILL + ", M-Pesa code: " + code);
+    lines.push("Name: " + name);
+    lines.push("Phone: " + phone);
+    lines.push("Delivery location: " + place);
+
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+  });
+
+  render();
+
+  // hide the basket bar while the order box is on screen
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      $("bar").setAttribute("data-hide", entries[0].isIntersecting ? "1" : "0");
+      $("bar").style.visibility = entries[0].isIntersecting ? "hidden" : "visible";
+    }).observe($("order"));
+  }
+</script>
+</body>
+</html>
