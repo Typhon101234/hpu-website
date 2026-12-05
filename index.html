@@ -1,107 +1,295 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HPU Shop | T-shirts</title>
-<style>
-:root{--dark:#1a1a1a;--gold:#c9a84c}
-*{box-sizing:border-box}
-body{margin:0;background:var(--dark);color:#fff;font-family:Arial,Helvetica,sans-serif}
-header,main{max-width:1060px;margin:auto;padding:24px 16px}
-h1,h2,h3{font-family:Georgia,serif}
-.note{background:#fff3cd;color:#222;padding:10px;text-align:center;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
-.card{background:#fff;color:#222;border-radius:6px;border-bottom:3px solid var(--gold);padding:16px}
-.photo{aspect-ratio:1;background:#eee center/contain no-repeat;display:flex;align-items:center;justify-content:center;color:#777}
-select,input,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #bbb;border-radius:4px;font:inherit}
-button{background:var(--gold);color:#111;border:0;border-radius:4px;padding:12px 18px;font-weight:bold;cursor:pointer;width:100%}
-.cart{margin-top:40px}
-.line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #ddd}
-.line button{width:auto;padding:4px 8px}
-#msg{font-weight:bold}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>High Performance Unit | Grind For Gains</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<header>
-  <h1>HPU Shop</h1>
-  <p>Polyester tees, S to XL, KSh 1,500. Delivery KSh 300 in Nairobi and environs. Images show the design; pay after confirming your order on WhatsApp.</p>
-</header>
-<main>
-  <div class="grid" id="products"></div>
 
-  <section class="card cart">
-    <h2>Your order</h2>
-    <div id="cart"></div>
-    <h3 id="total"></h3>
-    <form id="checkout">
-      <input name="name" placeholder="Full name" required>
-      <input name="phone" type="tel" placeholder="Phone number" required>
-      <textarea name="address" placeholder="Delivery location" required></textarea>
-      <button>Send order on WhatsApp</button>
-    </form>
-    <p id="msg" role="status"></p>
+  <!-- NAV -->
+  <nav>
+    <img src="WHITE_BACKGROUND.JPG" alt="HPU Logo" class="nav-logo" />
+    <div style="display:flex; align-items:center; gap:12px;">
+      <a href="tshirt-order.html" style="font-family:inherit; font-weight:600; font-size:14px; padding:10px 18px; border-radius:6px; border:1.5px solid #151515; color:#151515; text-decoration:none; white-space:nowrap;">Shop the HPU Tee</a>
+      <a class="nav-cta" href="https://wa.me/254701835011?text=Hi%2C%20I%20want%20to%20begin%20the%20HPU%20program" target="_blank">Let me begin the program</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="eyebrow">Remote Fitness Coaching &mdash; Worldwide</p>
+      <h1>Get Lean, Strong<br>&amp; Disciplined</h1>
+      <p class="hero-sub">A structured program built for busy, driven people who want real results without stepping foot in a gym or being hovered over by a trainer.</p>
+      <p class="tagline">Grind For Gains</p>
+      <a class="btn-gold" href="https://wa.me/254701835011?text=Hi%2C%20I%20want%20to%20begin%20the%20HPU%20program" target="_blank">Let me begin the program</a>
+    </div>
+    <img src="HPU-6156.jpg" alt="HPU Training" class="hero-img" />
   </section>
-</main>
-<script>
-// EDIT THESE
-const WHATSAPP = "254701835011";
-const DELIVERY = 300;  // Nairobi and environs
-const SIZES = ["S","M","L","XL"];
-const PRODUCTS = [
-  {name:"Navy Blue Polyester Tee", price:1500, image:"images/navy.jpg"},
-  {name:"Red Polyester Tee", price:1500, image:"images/red.jpg"},
-  {name:"White Polyester Tee", price:1500, image:"images/white.jpg"},
-  {name:"Black Polyester Tee", price:1500, image:"images/black.jpg"},
-  {name:"Pink Polyester Tee", price:1500, image:"images/pink.jpg"},
-  {name:"Grey Polyester Tee", price:1500, image:"images/grey.jpg"}
-];
 
-const cart = [];
-const $ = id => document.getElementById(id);
-const money = n => "KSh " + n.toLocaleString("en-KE");
+  <!-- WHO IT'S FOR -->
+  <section class="section light">
+    <div class="section-inner">
+      <p class="section-label">Who This Is For</p>
+      <h2>Built For People Who Are Serious About Results</h2>
+      <div class="cards">
 
-PRODUCTS.forEach(p => {
-  const el = document.createElement("article");
-  el.className = "card";
-  el.innerHTML = `<div class="photo">${p.image ? "" : "Product photo"}</div>
-    <h3>${p.name}</h3><p>${money(p.price)}</p>
-    <select aria-label="Size">${SIZES.map(s => `<option>${s}</option>`).join("")}</select>
-    <button type="button">Add to order</button>`;
-  if (p.image) el.querySelector(".photo").style.backgroundImage = `url("${p.image}")`;
-  el.querySelector("button").onclick = () => {
-    cart.push({...p, size: el.querySelector("select").value});
-    render();
-  };
-  $("products").append(el);
-});
+        <div class="card">
+          <div class="card-icon">&#128188;</div>
+          <h3>The Busy Corporate Professional</h3>
+          <p>You have a demanding career and zero time to figure out what works. We build your program, you just show up and execute.</p>
+        </div>
 
-const total = () => cart.reduce((sum, i) => sum + i.price, 0) + (cart.length ? DELIVERY : 0);
+        <div class="card">
+          <div class="card-icon">&#127758;</div>
+          <h3>The Remote Worker or Traveller</h3>
+          <p>Whether you are in Nairobi, London or Tokyo, your program travels with you and your coach checks in remotely every week.</p>
+        </div>
 
-function render() {
-  $("cart").innerHTML = cart.length ? "" : "<p>No items yet.</p>";
-  cart.forEach((item, n) => {
-    const row = document.createElement("div");
-    row.className = "line";
-    row.innerHTML = `<span>${item.name} (${item.size})</span><span>${money(item.price)} <button type="button">Remove</button></span>`;
-    row.querySelector("button").onclick = () => { cart.splice(n, 1); render(); };
-    $("cart").append(row);
-  });
-  $("total").textContent = cart.length ? `Total: ${money(total())} (includes ${money(DELIVERY)} delivery)` : "Delivery in Nairobi and environs: " + money(DELIVERY);
-  $("msg").textContent = "";
-}
+        <div class="card">
+          <div class="card-icon">&#127919;</div>
+          <h3>The Autonomous Individual</h3>
+          <p>You do not need someone breathing down your neck at the gym. You want a system, clear direction and periodic accountability from a distance.</p>
+        </div>
 
-$("checkout").onsubmit = e => {
-  e.preventDefault();
-  if (!cart.length) return $("msg").textContent = "Add a t-shirt first.";
-  if (!WHATSAPP) return $("msg").textContent = "Draft only: no order was sent. Add your WhatsApp number in the code.";
-  const f = new FormData(e.target);
-  const text = ["New t-shirt order", ...cart.map(i => `${i.name}, size ${i.size}, ${money(i.price)}`),
-    "Delivery fee: " + money(DELIVERY), "Total: " + money(total()), "Name: " + f.get("name"), "Phone: " + f.get("phone"),
-    "Delivery: " + f.get("address")].join("\n");
-  location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
-};
-render();
-</script>
+        <div class="card">
+          <div class="card-icon">&#127775;</div>
+          <h3>The Self-Driven Person Who Needs a System</h3>
+          <p>You know what you want but keep restarting. HPU gives you a personalised program so you stop guessing and start progressing.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO STRIP -->
+  <div class="photo-strip">
+    <img src="HPU-5315.jpg" alt="HPU Training" />
+    <img src="HPU-6154.jpg" alt="HPU Training" />
+    <img src="HPU-6203.jpg" alt="HPU Training" />
+    <img src="IMG-20210303-WA0000.jpg" alt="HPU Team" />
+  </div>
+
+  <!-- WHAT YOU GET -->
+  <section class="section dark">
+    <div class="section-inner">
+      <p class="section-label gold">What You Get</p>
+      <h2 class="white">Everything You Need. Nothing You Don't.</h2>
+      <div class="cards">
+
+        <div class="card dark-card">
+          <div class="card-icon gold-icon">&#128203;</div>
+          <h3 class="white">Custom Workout Program</h3>
+          <p>Built specifically for your goals, schedule and available equipment. No generic plans, no guesswork, no wasted sessions.</p>
+        </div>
+
+        <div class="card dark-card">
+          <div class="card-icon gold-icon">&#128241;</div>
+          <h3 class="white">Remote Check-ins via WhatsApp</h3>
+          <p>Weekly check-ins to track progress, adjust the program and keep you accountable from wherever you are in the world.</p>
+        </div>
+
+        <div class="card dark-card">
+          <div class="card-icon gold-icon">&#127807;</div>
+          <h3 class="white">Nutrition Guidance</h3>
+          <p>Simple, practical eating advice that fits your lifestyle. No crash diets, no complicated meal plans that are impossible to follow.</p>
+        </div>
+
+        <div class="card dark-card">
+          <div class="card-icon gold-icon">&#128200;</div>
+          <h3 class="white">Quarterly Program Updates</h3>
+          <p>Your program is fully reviewed and updated every quarter to match your progress, keep things fresh and ensure you never stop moving forward.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COACH SECTION -->
+  <section class="section light coach-section">
+    <div class="section-inner coach-inner">
+      <img src="HPU-1167__1_.jpg" alt="HPU Coach" class="coach-photo" />
+      <div class="coach-text">
+        <p class="section-label">Your Coach</p>
+        <h2>Real Coaching. Real Accountability. Real Results.</h2>
+        <p>Brian Odhiambo is a certified fitness coach with more than 7 years of experience in strength, conditioning and personal training. He spent over 4 years as a personal trainer at the Public Service Club, one of Nairobi's most prestigious high-end members clubs.</p>
+        <p>HPU was built on one belief: that every serious person deserves a program that fits their life, not the other way around. No gym required. No rigid schedules. Just consistent progress, checked on remotely, on your terms.</p>
+        <a class="btn-gold" href="https://wa.me/254701835011?text=Hi%2C%20I%20want%20to%20begin%20the%20HPU%20program" target="_blank">Let me begin the program</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-section">
+    <div class="section-inner">
+      <p class="section-label gold">FAQ</p>
+      <h2 class="white">Still Have Questions?</h2>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <span class="faq-num">01</span>
+          <div class="faq-body">
+            <h3 class="faq-q">Do I need a gym?</h3>
+            <div class="faq-divider"></div>
+            <p class="faq-a">Not at all. The program is designed to work wherever you are. That said, access to a gym does open up more exercise variety and equipment, which can accelerate your progress. Either way, we build the program around what you have available.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <span class="faq-num">02</span>
+          <div class="faq-body">
+            <h3 class="faq-q">Do I have to commit to the full quarter?</h3>
+            <div class="faq-divider"></div>
+            <p class="faq-a">No. While the program is structured quarterly for best results, you can start on a monthly basis and upgrade whenever you are ready. No lock-in contracts, no penalties, cancel anytime.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <span class="faq-num">03</span>
+          <div class="faq-body">
+            <h3 class="faq-q">How does the program actually work?</h3>
+            <div class="faq-divider"></div>
+            <p class="faq-a">Once you sign up, you get access to the HPU app where your fully customised program lives. Every workout is laid out for you — log in, follow the session and mark it complete. On my end I can see every session you attend, track your consistency and make adjustments as needed. No guesswork. No figuring it out alone.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <span class="faq-num">04</span>
+          <div class="faq-body">
+            <h3 class="faq-q">How do the assessments work?</h3>
+            <div class="faq-divider"></div>
+            <p class="faq-a">Assessments are done through the app. You fill in a questionnaire covering your health, lifestyle and goals. I then assign you a set of physical tests — a wall squat, a Cooper run test and a push-up test. You perform them, log the results and that data gives me a clear picture of your fitness level so I can build the right program for you. Assessments are repeated periodically to track your progress.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <span class="faq-num">05</span>
+          <div class="faq-body">
+            <h3 class="faq-q">I have never followed a structured program before. Is this for me?</h3>
+            <div class="faq-divider"></div>
+            <p class="faq-a">Absolutely. Most clients start exactly where you are. The program is built around your current level, not where you think you should be. Whether you are a complete beginner or someone returning after a long break, we meet you where you are and build from there at a pace that works for you.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section dark pricing-section">
+    <div class="section-inner">
+      <p class="section-label gold">Pricing</p>
+      <h2 class="white">Simple. Transparent. No Surprises.</h2>
+      <p class="section-sub">No hidden fees. No lock-in contracts. Cancel anytime.</p>
+      <div class="price-card">
+        <p class="price-label">Quarterly Subscription</p>
+        <p class="price-amount">KES 6,000 <span>/month</span></p>
+        <ul class="price-list">
+          <li>&#10003;&nbsp; Personalised workout program</li>
+          <li>&#10003;&nbsp; Weekly remote check-ins via WhatsApp</li>
+          <li>&#10003;&nbsp; Nutrition guidance</li>
+          <li>&#10003;&nbsp; Full program review and update every quarter</li>
+          <li>&#10003;&nbsp; Direct WhatsApp access to your coach</li>
+          <li>&#10003;&nbsp; Works from anywhere in the world</li>
+          <li>&#10003;&nbsp; Cancel anytime, no penalties</li>
+        </ul>
+        <a class="btn-gold" href="https://wa.me/254701835011?text=Hi%2C%20I%20want%20to%20begin%20the%20HPU%20program" target="_blank">Let me begin the program</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section light">
+    <div class="section-inner">
+      <p class="section-label">Client Reviews</p>
+      <h2>What People Say About Training With Brian</h2>
+      <p class="reviews-meta">4.95 &nbsp;&#9733;&#9733;&#9733;&#9733;&#9733;&nbsp; 99% recommended</p>
+      <div class="reviews-grid">
+
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"Brian is a professional and reliable trainer who is also flexible. He tailor makes the training program to suit your individual needs and goals."</p>
+          <p class="review-author">Stella</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"Brian is the very definition of professionalism. He makes your fitness journey his own which allows you to feel fully supported every step of the way."</p>
+          <p class="review-author">Mkambe</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"Brian is very professional, knowledgeable and flexible to work with. His programmes are well planned and results speak for themselves."</p>
+          <p class="review-author">Francis</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"Brian is a very professional, kind, patient and understanding trainer. He is so easy to communicate with and genuinely cares about your progress."</p>
+          <p class="review-author">Janet</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"Brian is a great trainer. He is consistent, pushes you to your greatest potential and helps you build confidence in yourself and your abilities."</p>
+          <p class="review-author">Eve</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"I have trained with the High Performance Unit for slightly over a year. Brian as a personal trainer is in a class of his own. Worth every shilling."</p>
+          <p class="review-author">Christine</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"You got to experience it to believe it. A patient and encouraging trainer who supports you through every step of your fitness journey."</p>
+          <p class="review-author">Nasimiyu</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"Brian is a dedicated and qualified trainer offering top class, results oriented training. I would recommend him without hesitation."</p>
+          <p class="review-author">Jerry</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"Brian is professional, supportive and encouraging. The training program is the best fit for your fitness goals and he keeps you fully accountable."</p>
+          <p class="review-author">Carol</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM PHOTO -->
+  <div class="bottom-photo">
+    <img src="HPU-6157.jpg" alt="HPU Outdoor Training" />
+    <div class="bottom-overlay">
+      <h2>Your transformation starts with one message.</h2>
+      <a class="btn-gold" href="https://wa.me/254701835011?text=Hi%2C%20I%20want%20to%20begin%20the%20HPU%20program" target="_blank">Let me begin the program</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <img src="WHITE_BACKGROUND.JPG" alt="HPU Logo" class="footer-logo" />
+    <p class="footer-tagline">High Performance Unit &mdash; Grind For Gains</p>
+    <p class="footer-sub">Remote Fitness Coaching &nbsp;|&nbsp; Available Worldwide &nbsp;|&nbsp; Based in Nairobi, Kenya</p>
+    <p class="footer-sub">&#128222; <a href="https://wa.me/254701835011" target="_blank">+254 701 835 011</a></p>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a class="whatsapp-float" href="https://wa.me/254701835011?text=Hi%2C%20I%20want%20to%20begin%20the%20HPU%20program" target="_blank" aria-label="Chat on WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30" fill="white">
+      <path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.469 2.027 7.774L0 32l8.522-2.006A15.93 15.93 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.766-1.846l-.484-.287-5.06 1.191 1.22-4.942-.316-.507A13.267 13.267 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.878c-.398-.199-2.356-1.163-2.72-1.295-.365-.133-.631-.199-.897.199-.266.398-1.031 1.295-1.264 1.561-.232.266-.465.299-.863.1-.398-.199-1.681-.619-3.202-1.977-1.183-1.056-1.981-2.36-2.213-2.758-.232-.398-.025-.613.174-.811.179-.178.398-.465.597-.698.199-.232.265-.398.398-.664.133-.266.066-.498-.033-.697-.1-.199-.897-2.162-1.229-2.96-.324-.778-.653-.673-.897-.685l-.764-.013c-.266 0-.697.1-1.063.498-.365.398-1.395 1.362-1.395 3.324 0 1.962 1.428 3.858 1.627 4.124.199.266 2.812 4.294 6.813 6.023.952.411 1.695.657 2.274.841.955.304 1.825.261 2.513.158.766-.114 2.356-.963 2.688-1.894.332-.931.332-1.729.232-1.894-.099-.166-.365-.266-.763-.465z"/>
+    </svg>
+  </a>
+
 </body>
 </html>
